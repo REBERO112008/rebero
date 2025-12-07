@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Christmas Tree Animation</title>
+  <style>
+    body {
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .tree {
+      position: relative;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 150px solid green;
+      animation: glow 2s infinite alternate;
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      top: 50px;
+      left: -120px;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-bottom: 180px solid green;
+    }
+
+    .tree::after {
+      content: '';
+      position: absolute;
+      top: 120px;
+      left: -140px;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 200px solid green;
+    }
+
+    .trunk {
+      position: absolute;
+      top: 320px;
+      left: -20px;
+      width: 40px;
+      height: 60px;
+      background: saddlebrown;
+    }
+
+    .light {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: red;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px lime); }
+      to { filter: drop-shadow(0 0 20px lime); }
+    }
+  </style>
+</head>
+<body>
+  <div class="tree">
+    <div class="trunk"></div>
+  </div>
+
+  <script>
+    const tree = document.querySelector('.tree');
+    const colors = ["red", "yellow", "blue", "white", "orange"];
+
+    // Add random lights
+    for (let i = 0; i < 30; i++) {
+      const light = document.createElement('div');
+      light.className = 'light';
+      light.style.background = colors[Math.floor(Math.random() * colors.length)];
+      light.style.top = `${Math.random() * 300}px`;
+      light.style.left = `${Math.random() * 200 - 100}px`;
+      light.style.animationDuration = `${Math.random() * 1.5 + 0.5}s`;
+      tree.appendChild(light);
+    }
+  </script>
+</body>
+</html>

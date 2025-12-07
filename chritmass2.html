@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Animation</title>
+
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    #text {
+        position: absolute;
+        width: 100%;
+        top: 40%;
+        text-align: center;
+        font-size: 60px;
+        font-weight: bold;
+        color: red;
+        letter-spacing: 10px;
+        text-shadow: 0 0 20px red;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px red; }
+        100% { text-shadow: 0 0 30px red; }
+    }
+
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="text">MERRY CHRISTMAS!</div>
+<canvas id="treeCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById("treeCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+
+    // create falling glowing particles forming the tree
+    for (let i = 0; i < 800; i++) {
+        particles.push({
+            x: canvas.width / 2,
+            y: canvas.height,
+            size: Math.random() * 2 + 1,
+            speedY: Math.random() * -3 - 1,
+            angle: Math.random() * Math.PI * 2,
+            spread: Math.random() * 300
+        });
+    }
+
+    function drawStar() {
+        ctx.fillStyle = "white";
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = "white";
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, canvas.height / 4, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawStar();
+
+        particles.forEach(p => {
+            p.x = canvas.width / 2 + Math.sin(p.angle) * (p.spread * (1 - Math.abs(p.y / canvas.height)));
+            p.y += p.speedY;
+
+            if (p.y < canvas.height / 4) {
+                p.y = canvas.height;
+            }
+
+            ctx.fillStyle = "rgba(0, 255, 0, 0.8)";
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = "lime";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
